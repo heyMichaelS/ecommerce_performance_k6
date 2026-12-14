@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidências de performance — API eCommerce</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      background: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 980px; margin: 0 auto; padding: 38px 46px; background: #fff; }
+    h1 { margin: 0 0 8px; color: #102a56; font-size: 30px; }
+    h2 { margin: 28px 0 12px; color: #173c70; font-size: 20px; }
+    h3 { margin: 22px 0 8px; color: #173c70; font-size: 16px; }
+    p, li { font-size: 11pt; line-height: 1.48; }
+    .subtitle { margin: 0 0 22px; color: #59677e; }
+    .notice { padding: 14px 18px; border-left: 4px solid #d97706; background: #fff7ed; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .card { padding: 14px; border: 1px solid #dbe3ee; border-radius: 7px; background: #f8fafc; }
+    .card strong { display: block; color: #102a56; font-size: 19px; }
+    .card span { display: block; margin-top: 5px; color: #536176; font-size: 10pt; }
+    table { width: 100%; margin: 12px 0 18px; border-collapse: collapse; font-size: 10pt; }
+    th, td { padding: 8px 9px; border: 1px solid #d8e0eb; text-align: left; vertical-align: top; }
+    th { color: #15345f; background: #edf3fa; }
+    .fail { color: #9c2525; font-weight: 700; }
+    .pass { color: #17613a; font-weight: 700; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    code { color: #173c70; }
+    pre { margin: 10px 0; padding: 13px 15px; overflow-wrap: anywhere; white-space: pre-wrap; border-radius: 6px; background: #101b2d; color: #e5eefb; font-size: 9pt; line-height: 1.42; }
+    figure { margin: 12px 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #d8e0eb; }
+    figcaption { margin-top: 6px; color: #59677e; font-size: 9pt; }
+    a { color: #135bb5; }
+    footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid #d8e0eb; color: #59677e; font-size: 9pt; }
+    .page-break { break-before: page; page-break-before: always; }
+    @page { size: A4; margin: 15mm; }
+    @media print {
+      :root { background: white; }
+      body { background: white; }
+      main { max-width: none; margin: 0; padding: 0; }
+      a { color: inherit; text-decoration: none; }
+      .no-print { display: none; }
+      figure { break-inside: avoid; page-break-inside: avoid; }
+      figure img { width: auto; max-width: 100%; max-height: 120mm; margin: 0 auto; object-fit: contain; }
+      table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Evidências de performance — API eCommerce</h1>
+    <p class="subtitle">Execução real do Grafana k6 · Windows local · 09/12/2026 · API em localhost:3001</p>
+  </header>
+
+  <p>Este relatório apresenta evidências de chamadas válidas à API eCommerce oficial do trabalho. Os testes não alteram a API nem tentam suprimir respostas lentas ou falhas. Os valores foram extraídos do resumo JSON da execução aberta vinculada ao dashboard incluído neste documento.</p>
+
+  <div class="notice">
+    <strong>Conclusão SLO:</strong> <code>GET /products</code> e <code>GET /search/products</code> excederam 400 ms de duração média. <code>GET /orders</code> excedeu 1% de erros da aplicação. Os mesmos padrões foram observados nas cargas abertas repetidas descritas no relatório Markdown.
+  </div>
+
+  <div class="cards">
+    <div class="card"><strong>1.253,47 ms</strong><span>GET /products · média · 361 amostras</span></div>
+    <div class="card"><strong>1.387,12 ms</strong><span>GET /search/products · média · 361 amostras</span></div>
+    <div class="card"><strong>60,39%</strong><span>GET /orders · erros da aplicação · 361 amostras</span></div>
+  </div>
+
+  <h2>Execução e critérios</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Valor comprovado</th></tr></thead>
+    <tbody>
+      <tr><td>Executor</td><td><code>constant-arrival-rate</code>, 12 iterações/s durante 30 s</td></tr>
+      <tr><td>VUs</td><td>90 pré-alocados; máximo 100</td></tr>
+      <tr><td>Iterações concluídas</td><td>361; 0 <code>dropped_iterations</code></td></tr>
+      <tr><td>Requisições HTTP</td><td>3.088 no total, incluindo setup; 76,31 req/s no Counter</td></tr>
+      <tr><td>Erros de aplicação (jornada)</td><td>7,55% no conjunto de endpoints</td></tr>
+      <tr><td>Erros de transporte / script</td><td>0% / 0</td></tr>
+      <tr><td>Thresholds</td><td>Média por endpoint &lt; 400 ms; erros da aplicação &lt; 1%</td></tr>
+    </tbody>
+  </table>
+  <p>A execução terminou com código k6 99 porque os thresholds foram ultrapassados. Isso é reprovação mensurada dos SLOs; a taxa de transporte, os erros de script e as iterações descartadas permaneceram em zero.</p>
+
+  <section class="page-break">
+  <h2>Endpoints com evidência de violação</h2>
+  <table>
+    <thead><tr><th>Endpoint e finalidade</th><th>Request válida usada</th><th>Média / SLO</th><th>Erros da aplicação / SLO</th><th>Amostras</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>GET /products</strong><br>Lista e pagina produtos; fornece IDs reais para consultar detalhes e estoque.</td>
+        <td><code>GET /products?limit=10</code><br>Query: <code>limit=10</code>.</td>
+        <td class="fail">1.253,47 ms / até 400 ms — violação</td>
+        <td class="pass">0,00% / até 1% — dentro do SLO</td>
+        <td>361</td>
+      </tr>
+      <tr>
+        <td><strong>GET /search/products</strong><br>Busca produtos por termo e devolve uma página de resultados.</td>
+        <td><code>GET /search/products?q=&lt;termo-do-JSON&gt;&amp;limit=10</code><br>Query: termo carregado do JSON e limite 10.</td>
+        <td class="fail">1.387,12 ms / até 400 ms — violação</td>
+        <td class="pass">0,00% / até 1% — dentro do SLO</td>
+        <td>361</td>
+      </tr>
+      <tr>
+        <td><strong>GET /orders</strong><br>Lista pedidos pertencentes ao usuário autenticado.</td>
+        <td><code>GET /orders</code><br>Header Authorization com JWT efêmero do usuário (não divulgado).</td>
+        <td class="pass">57,27 ms / até 400 ms — dentro do SLO</td>
+        <td class="fail">60,39% / até 1% — violação</td>
+        <td>361</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Trechos do teste responsáveis pelas requests</h2>
+  <p>Em cada chamada o cliente registra duração, status, conteúdo e métricas separadas; o JWT é injetado no header em memória e não é escrito na evidência.</p>
+  <pre>// scenarios/journey.js
+request('GET', '/products?limit=10', 'products.list', 200, { validate: ... });
+request('GET', `/search/products?q=${encodeURIComponent(term)}&amp;limit=10`,
+  'products.search', 200, { validate: ... });
+request('GET', '/orders', 'orders.list', 200, { token, validate: ... });
+
+// lib/client.js
+const tags = { endpoint, phase };
+const response = http.request(method, `${apiUrl}${path}`, body, { headers, tags });
+endpointDuration.add(response.timings.duration, tags);
+applicationErrors.add(applicationFailure, tags);
+transportErrors.add(transportFailure, tags);</pre>
+  <p>Não foram usados IDs fixos para os produtos: eles vêm da resposta do catálogo. O termo Notebook faz parte do arquivo de dados do teste. Em requests autenticadas, credenciais e token foram omitidos desta publicação.</p>
+</section>
+
+<section class="page-break">
+    <h2>Print do Web Dashboard nativo do k6</h2>
+    <p>Imagem capturada da exportação HTML do dashboard gerada durante a mesma execução aberta cujos números aparecem neste relatório.</p>
+    <figure>
+      <img src="../test/k6/results/dashboard-overview.png" alt="Visão geral do dashboard HTML do k6 com taxa de requests, duração e VUs">
+      <figcaption>Dashboard k6 report exportado em 09/12/2026 às 22:09:06 (UTC-03). Arquivo HTML completo: <code>test/k6/results/dashboard.html</code>.</figcaption>
+    </figure>
+  </section>
+
+  <h2>Reprodução e arquivos brutos</h2>
+  <ul>
+    <li>Resumo associado ao dashboard: <code>test/k6/results/dashboard-run-summary.json</code>.</li>
+    <li>Console da execução: <code>test/k6/results/dashboard-run.log</code>.</li>
+    <li>HTML original do Web Dashboard: <code>test/k6/results/dashboard.html</code>.</li>
+    <li>Captura PNG incluída: <code>test/k6/results/dashboard-overview.png</code>.</li>
+    <li>Implementação e como reproduzir: <code>test/k6/README.md</code>.</li>
+  </ul>
+  <p>A API do laboratório aplica perfis de latência e falha por taxa de requisições. As médias altas e os 503 observados são respostas reais da API sob carga, não respostas fabricadas pelo script. O modelo de carga não cria pedidos; assim evita debitar estoque em cada iteração.</p>
+
+  <footer>
+    Grafana k6 v0.57.0 · API local da disciplina · Valores não arredondados e detalhes por endpoint disponíveis no JSON bruto associado a esta execução.
+  </footer>
+</main>
+</body>
+</html>

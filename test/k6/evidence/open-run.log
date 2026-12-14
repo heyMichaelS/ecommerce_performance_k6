@@ -1,0 +1,177 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: test\k6\open.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 1m0s max duration (incl. graceful stop):
+              * open_workload: 12.00 iterations/s for 30s (maxVUs: 90-100, gracefulStop: 30s)
+
+
+Run             [ 100% ] setup()
+open_workload   [   0% ]
+
+Run             [ 100% ] setup()
+open_workload   [   0% ]
+
+Run             [ 100% ] setup()
+open_workload   [   0% ]
+
+Run             [ 100% ] setup()
+open_workload   [   0% ]
+
+running (0m05.0s), 011/090 VUs, 0 complete and 0 interrupted iterations
+open_workload   [   3% ] 011/090 VUs  00.9s/30s  12.00 iters/s
+
+running (0m06.0s), 023/090 VUs, 0 complete and 0 interrupted iterations
+open_workload   [   6% ] 023/090 VUs  01.9s/30s  12.00 iters/s
+
+running (0m07.0s), 027/090 VUs, 8 complete and 0 interrupted iterations
+open_workload   [  10% ] 027/090 VUs  02.9s/30s  12.00 iters/s
+
+running (0m08.0s), 029/090 VUs, 18 complete and 0 interrupted iterations
+open_workload   [  13% ] 029/090 VUs  03.9s/30s  12.00 iters/s
+
+running (0m09.0s), 040/090 VUs, 19 complete and 0 interrupted iterations
+open_workload   [  16% ] 040/090 VUs  04.9s/30s  12.00 iters/s
+
+running (0m10.0s), 044/090 VUs, 27 complete and 0 interrupted iterations
+open_workload   [  20% ] 044/090 VUs  05.9s/30s  12.00 iters/s
+
+running (0m11.0s), 036/090 VUs, 47 complete and 0 interrupted iterations
+open_workload   [  23% ] 036/090 VUs  06.9s/30s  12.00 iters/s
+
+running (0m12.0s), 045/090 VUs, 50 complete and 0 interrupted iterations
+open_workload   [  26% ] 045/090 VUs  07.9s/30s  12.00 iters/s
+
+running (0m13.0s), 054/090 VUs, 53 complete and 0 interrupted iterations
+open_workload   [  30% ] 054/090 VUs  08.9s/30s  12.00 iters/s
+
+running (0m14.0s), 048/090 VUs, 71 complete and 0 interrupted iterations
+open_workload   [  33% ] 048/090 VUs  09.9s/30s  12.00 iters/s
+
+running (0m15.0s), 050/090 VUs, 81 complete and 0 interrupted iterations
+open_workload   [  36% ] 050/090 VUs  10.9s/30s  12.00 iters/s
+
+running (0m16.0s), 061/090 VUs, 82 complete and 0 interrupted iterations
+open_workload   [  40% ] 061/090 VUs  11.9s/30s  12.00 iters/s
+
+running (0m17.0s), 058/090 VUs, 97 complete and 0 interrupted iterations
+open_workload   [  43% ] 058/090 VUs  12.9s/30s  12.00 iters/s
+
+running (0m18.0s), 053/090 VUs, 114 complete and 0 interrupted iterations
+open_workload   [  46% ] 053/090 VUs  13.9s/30s  12.00 iters/s
+
+running (0m19.0s), 064/090 VUs, 115 complete and 0 interrupted iterations
+open_workload   [  50% ] 064/090 VUs  14.9s/30s  12.00 iters/s
+
+running (0m20.0s), 060/090 VUs, 131 complete and 0 interrupted iterations
+open_workload   [  53% ] 060/090 VUs  15.9s/30s  12.00 iters/s
+
+running (0m21.0s), 055/090 VUs, 148 complete and 0 interrupted iterations
+open_workload   [  56% ] 055/090 VUs  16.9s/30s  12.00 iters/s
+
+running (0m22.0s), 067/090 VUs, 148 complete and 0 interrupted iterations
+open_workload   [  60% ] 067/090 VUs  17.9s/30s  12.00 iters/s
+
+running (0m23.0s), 068/090 VUs, 159 complete and 0 interrupted iterations
+open_workload   [  63% ] 068/090 VUs  18.9s/30s  12.00 iters/s
+
+running (0m24.0s), 054/090 VUs, 185 complete and 0 interrupted iterations
+open_workload   [  66% ] 054/090 VUs  19.9s/30s  12.00 iters/s
+
+running (0m25.0s), 064/090 VUs, 187 complete and 0 interrupted iterations
+open_workload   [  70% ] 064/090 VUs  20.9s/30s  12.00 iters/s
+
+running (0m26.0s), 067/090 VUs, 196 complete and 0 interrupted iterations
+open_workload   [  73% ] 067/090 VUs  21.9s/30s  12.00 iters/s
+
+running (0m27.0s), 053/090 VUs, 222 complete and 0 interrupted iterations
+open_workload   [  76% ] 053/090 VUs  22.9s/30s  12.00 iters/s
+
+running (0m28.0s), 063/090 VUs, 224 complete and 0 interrupted iterations
+open_workload   [  80% ] 063/090 VUs  23.9s/30s  12.00 iters/s
+
+running (0m29.0s), 067/090 VUs, 232 complete and 0 interrupted iterations
+open_workload   [  83% ] 067/090 VUs  24.9s/30s  12.00 iters/s
+
+running (0m30.0s), 058/090 VUs, 253 complete and 0 interrupted iterations
+open_workload   [  86% ] 058/090 VUs  25.9s/30s  12.00 iters/s
+
+running (0m31.0s), 062/090 VUs, 261 complete and 0 interrupted iterations
+open_workload   [  90% ] 062/090 VUs  26.9s/30s  12.00 iters/s
+
+running (0m32.0s), 072/090 VUs, 263 complete and 0 interrupted iterations
+open_workload   [  93% ] 072/090 VUs  27.9s/30s  12.00 iters/s
+
+running (0m33.0s), 062/090 VUs, 285 complete and 0 interrupted iterations
+open_workload   [  96% ] 062/090 VUs  28.9s/30s  12.00 iters/s
+
+running (0m34.0s), 062/090 VUs, 297 complete and 0 interrupted iterations
+open_workload   [ 100% ] 062/090 VUs  29.9s/30s  12.00 iters/s
+
+running (0m35.0s), 062/090 VUs, 299 complete and 0 interrupted iterations
+open_workload ↓ [ 100% ] 064/090 VUs  30s  12.00 iters/s
+
+running (0m36.0s), 042/090 VUs, 319 complete and 0 interrupted iterations
+open_workload ↓ [ 100% ] 064/090 VUs  30s  12.00 iters/s
+
+running (0m37.0s), 023/090 VUs, 338 complete and 0 interrupted iterations
+open_workload ↓ [ 100% ] 064/090 VUs  30s  12.00 iters/s
+
+running (0m38.0s), 023/090 VUs, 338 complete and 0 interrupted iterations
+open_workload ↓ [ 100% ] 064/090 VUs  30s  12.00 iters/s
+
+running (0m39.0s), 009/090 VUs, 352 complete and 0 interrupted iterations
+open_workload ↓ [ 100% ] 064/090 VUs  30s  12.00 iters/s
+Checks: 5935 passed, 241 failed
+Application errors (journey): 8.34%
+Transport errors (journey): 0.00%
+Script errors: 0
+Dropped iterations: 0
+CHECK products.list: HTTP 200: 361 passed, 0 failed
+CHECK products.list: conteúdo esperado: 361 passed, 0 failed
+CHECK products.search: HTTP 200: 361 passed, 0 failed
+CHECK products.search: conteúdo esperado: 361 passed, 0 failed
+CHECK products.detail: HTTP 200: 361 passed, 0 failed
+CHECK products.detail: conteúdo esperado: 361 passed, 0 failed
+CHECK products.stock: HTTP 200: 361 passed, 0 failed
+CHECK products.stock: conteúdo esperado: 361 passed, 0 failed
+CHECK cart.items.add: HTTP 201: 361 passed, 0 failed
+CHECK cart.items.add: conteúdo esperado: 361 passed, 0 failed
+CHECK cart.get: HTTP 200: 361 passed, 0 failed
+CHECK cart.get: conteúdo esperado: 361 passed, 0 failed
+CHECK cart.items.remove: HTTP 204: 361 passed, 0 failed
+CHECK cart.items.remove: conteúdo esperado: 361 passed, 0 failed
+CHECK orders.list: HTTP 200: 120 passed, 241 failed
+CHECK orders.list: conteúdo esperado: 361 passed, 0 failed
+CHECK auth.register: HTTP 201: 100 passed, 0 failed
+CHECK auth.register: conteúdo esperado: 100 passed, 0 failed
+CHECK auth.login: HTTP 200: 100 passed, 0 failed
+CHECK auth.login: conteúdo esperado: 100 passed, 0 failed
+ENDPOINT cart.get: avg=2.12ms; application_errors=0.00%
+ENDPOINT cart.items.add: avg=2.34ms; application_errors=0.00%
+ENDPOINT cart.items.remove: avg=1.93ms; application_errors=0.00%
+ENDPOINT orders.list: avg=57.85ms; application_errors=66.76%
+ENDPOINT products.detail: avg=1.09ms; application_errors=0.00%
+ENDPOINT products.list: avg=1208.54ms; application_errors=0.00%
+ENDPOINT products.search: avg=1420.00ms; application_errors=0.00%
+ENDPOINT products.stock: avg=1.12ms; application_errors=0.00%
+
+running (0m39.8s), 000/090 VUs, 361 complete and 0 interrupted iterations
+open_workload ✓ [ 100% ] 000/090 VUs  30s  12.00 iters/s
+k6 : time="2026-12-09T22:00:55-03:00" level=error msg="thresholds on metrics 
+'application_errors{endpoint:orders.list,phase:journey}, application_errors{phase:journey}, 
+endpoint_duration{endpoint:products.list,phase:journey}, endpoint_duration{endpoint:products.search,phase:journey}' 
+have been crossed"
+No linha:2 caractere:347
++ ... mary.json'; k6 run test\k6\open.js *> test\k6\evidence\open-run.log;  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-0...e been crossed":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

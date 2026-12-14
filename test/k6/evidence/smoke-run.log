@@ -1,0 +1,68 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: test\k6\smoke.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 2m30s max duration (incl. graceful stop):
+              * smoke: 1 iterations shared among 1 VUs (maxDuration: 2m0s, gracefulStop: 30s)
+
+
+running (0m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+smoke   [   0% ] 1 VUs  0m00.9s/2m0s  0/1 shared iters
+
+running (0m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+smoke   [   0% ] 1 VUs  0m01.9s/2m0s  0/1 shared iters
+Checks: 28 passed, 0 failed
+Application errors (journey): 0.00%
+Transport errors (journey): 0.00%
+Script errors: 0
+Dropped iterations: 0
+CHECK products.list: HTTP 200: 1 passed, 0 failed
+CHECK products.list: conteúdo esperado: 1 passed, 0 failed
+CHECK products.search: HTTP 200: 1 passed, 0 failed
+CHECK products.search: conteúdo esperado: 1 passed, 0 failed
+CHECK products.detail: HTTP 200: 1 passed, 0 failed
+CHECK products.detail: conteúdo esperado: 1 passed, 0 failed
+CHECK products.stock: HTTP 200: 1 passed, 0 failed
+CHECK products.stock: conteúdo esperado: 1 passed, 0 failed
+CHECK cart.items.add: HTTP 201: 1 passed, 0 failed
+CHECK cart.items.add: conteúdo esperado: 1 passed, 0 failed
+CHECK cart.get: HTTP 200: 1 passed, 0 failed
+CHECK cart.get: conteúdo esperado: 1 passed, 0 failed
+CHECK cart.items.remove: HTTP 204: 1 passed, 0 failed
+CHECK cart.items.remove: conteúdo esperado: 1 passed, 0 failed
+CHECK orders.list: HTTP 200: 1 passed, 0 failed
+CHECK orders.list: conteúdo esperado: 1 passed, 0 failed
+CHECK products.list.for_order: HTTP 200: 1 passed, 0 failed
+CHECK products.list.for_order: conteúdo esperado: 1 passed, 0 failed
+CHECK cart.items.add_for_order: HTTP 201: 1 passed, 0 failed
+CHECK cart.items.add_for_order: conteúdo esperado: 1 passed, 0 failed
+CHECK orders.create: HTTP 201: 1 passed, 0 failed
+CHECK orders.create: conteúdo esperado: 1 passed, 0 failed
+CHECK orders.detail: HTTP 200: 1 passed, 0 failed
+CHECK orders.detail: conteúdo esperado: 1 passed, 0 failed
+CHECK auth.register: HTTP 201: 1 passed, 0 failed
+CHECK auth.register: conteúdo esperado: 1 passed, 0 failed
+CHECK auth.login: HTTP 200: 1 passed, 0 failed
+CHECK auth.login: conteúdo esperado: 1 passed, 0 failed
+ENDPOINT cart.get: avg=1.94ms; application_errors=0.00%
+ENDPOINT cart.items.add_for_order: avg=3.25ms; application_errors=0.00%
+ENDPOINT cart.items.add: avg=0.87ms; application_errors=0.00%
+ENDPOINT cart.items.remove: avg=1.81ms; application_errors=0.00%
+ENDPOINT orders.create: avg=64.09ms; application_errors=0.00%
+ENDPOINT orders.detail: avg=2.25ms; application_errors=0.00%
+ENDPOINT orders.list: avg=60.54ms; application_errors=0.00%
+ENDPOINT products.detail: avg=0.64ms; application_errors=0.00%
+ENDPOINT products.list: avg=63.24ms; application_errors=0.00%
+ENDPOINT products.list.for_order: avg=65.02ms; application_errors=0.00%
+ENDPOINT products.search: avg=54.69ms; application_errors=0.00%
+ENDPOINT products.stock: avg=1.52ms; application_errors=0.00%
+
+running (0m02.4s), 0/1 VUs, 1 complete and 0 interrupted iterations
+smoke ✓ [ 100% ] 1 VUs  0m02.4s/2m0s  1/1 shared iters
